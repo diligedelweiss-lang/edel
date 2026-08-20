@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Shuttle Systems</title>
+    <title>Fermentation Pathways</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,40 +14,290 @@
 
     <div class="container">
 
-        <h1>SHUTTLE SYSTEMS</h1>
+        <!-- TITLE -->
 
-        <p class="subtitle">
-            Transfer of cytosolic NADH into the mitochondria
-        </p>
+        <header>
 
-        <div class="nadh">
-            <h2>NADH</h2>
-            <p>Produced during glycolysis</p>
-        </div>
-
-        <div class="buttons">
-
-            <button id="malateButton">
-                Malate-Aspartate Shuttle
-            </button>
-
-            <button id="g3pButton">
-                Glycerol-3-Phosphate Shuttle
-            </button>
-
-        </div>
-
-        <div id="info">
-
-            <h2>Choose a shuttle</h2>
+            <h1>ANAEROBIC FERMENTATION</h1>
 
             <p>
-                Click a shuttle above to learn more.
+                Interactive comparison of lactic acid
+                and alcoholic fermentation
             </p>
+
+        </header>
+
+
+        <!-- CELLULAR LOCATION -->
+
+        <div class="location-box">
+
+            📍 <strong>Cellular Location:</strong>
+
+            <span id="location">
+                Cytoplasm / Cytosol
+            </span>
 
         </div>
 
+
+        <!-- STARTING MOLECULE -->
+
+        <div class="diagram">
+
+            <div class="molecule starting"
+                 onclick="showPyruvate()">
+
+                <span>2 Pyruvate</span>
+
+                <small>
+                    Click me
+                </small>
+
+            </div>
+
+
+            <div class="arrow">
+                ↓
+            </div>
+
+
+            <!-- TWO PATHWAYS -->
+
+            <div class="pathways">
+
+
+                <!-- LACTIC ACID -->
+
+                <div class="pathway-card"
+                     id="lacticCard"
+                     onclick="showLactic()">
+
+                    <div class="icon">
+                        🥛
+                    </div>
+
+                    <h2>
+                        Lactic Acid Fermentation
+                    </h2>
+
+                    <div class="location-tag">
+                        Cytoplasm / Cytosol
+                    </div>
+
+                    <div class="reaction">
+
+                        <span>
+                            Pyruvate
+                        </span>
+
+                        <b>→</b>
+
+                        <span>
+                            Lactate
+                        </span>
+
+                    </div>
+
+                    <p class="click-text">
+                        CLICK TO EXPLORE
+                    </p>
+
+                </div>
+
+
+                <!-- ALCOHOLIC -->
+
+                <div class="pathway-card"
+                     id="alcoholCard"
+                     onclick="showAlcohol()">
+
+                    <div class="icon">
+                        🍺
+                    </div>
+
+                    <h2>
+                        Alcoholic Fermentation
+                    </h2>
+
+                    <div class="location-tag">
+                        Cytoplasm / Cytosol
+                    </div>
+
+                    <div class="reaction">
+
+                        <span>
+                            Pyruvate
+                        </span>
+
+                        <b>→</b>
+
+                        <span>
+                            Acetaldehyde
+                        </span>
+
+                        <b>→</b>
+
+                        <span>
+                            Ethanol
+                        </span>
+
+                    </div>
+
+                    <p class="click-text">
+                        CLICK TO EXPLORE
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INFORMATION PANEL -->
+
+        <section id="infoPanel">
+
+            <h2 id="infoTitle">
+                Choose a pathway
+            </h2>
+
+            <p id="infoDescription">
+                Click either fermentation pathway above
+                to see its enzymes, products, location,
+                and energy information.
+            </p>
+
+
+            <!-- COUNTS -->
+
+            <div class="counts">
+
+                <div class="count">
+
+                    <span>ATP</span>
+
+                    <strong id="atp">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="count">
+
+                    <span>NADH</span>
+
+                    <strong id="nadh">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="count">
+
+                    <span>NAD⁺</span>
+
+                    <strong id="nad">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="count">
+
+                    <span>FADH₂</span>
+
+                    <strong id="fadh">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="count">
+
+                    <span>CO₂</span>
+
+                    <strong id="co2">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- ENZYMES -->
+
+            <div class="enzyme-section">
+
+                <h3>
+                    Major Enzymes
+                </h3>
+
+                <div id="enzymes"
+                     class="enzyme-list">
+
+                    <p>
+                        Select a pathway to see its enzymes.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCTS -->
+
+            <div class="products">
+
+                <h3>
+                    Final Products / By-products
+                </h3>
+
+                <div id="products">
+
+                    Select a pathway above.
+
+                </div>
+
+            </div>
+
+
+            <!-- ENZYME DETAIL -->
+
+            <div id="enzymeInfo"
+                 class="enzyme-info">
+
+                <h3>
+                    Enzyme Information
+                </h3>
+
+                <p id="enzymeDescription">
+                    Click an enzyme to learn what it does.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESET -->
+
+        <button class="reset-button"
+                onclick="resetDiagram()">
+
+            ↺ Reset Diagram
+
+        </button>
+
+
     </div>
+
 
     <script src="script.js"></script>
 
